@@ -150,6 +150,16 @@
       return '<span class="rl-chip' + (chDone[k] ? ' on' : '') + '">' + (chDone[k] ? '\u2713 ' : '') + C.skillNames[k] + '</span>';
     }).join('') + '</div>';
   }
+  /* Formulas stay on one line: the boxes grow with what is typed and the line scales down to fit the panel */
+  function sizeBox(el) { var n = String(el.value || '').length; el.style.width = Math.max(2.3, n * 0.62 + 1.1) + 'em'; }
+  function fitTpl() {
+    var el = taskEl.querySelector('.rl-tpl'); if (!el) return;
+    var fit = function (min) { var sz = 1.4; el.style.fontSize = sz + 'rem'; while (el.scrollWidth > el.clientWidth + 1 && sz > min) { sz -= 0.04; el.style.fontSize = sz + 'rem'; } return el.scrollWidth <= el.clientWidth + 1; };
+    el.classList.remove('two');
+    if (!fit(1.12) && el.querySelector('.rl-l')) { el.classList.add('two'); fit(0.78); }
+    else if (el.scrollWidth > el.clientWidth + 1) fit(0.78);
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { fitTpl(); }).observe(taskEl);
   function renderTask() {
     var it = st.item, h = '';
     h += '<div class="u3d-act active"><div class="u3d-meta rl-tags"><span class="u3d-tag">Task ' + count + '</span><span class="u3d-tag">' + C.skillNames[it.skill] + '</span>' + (st.isReinforce ? '<span class="u3d-tag warn">Practice task</span>' : '') + '</div>' + chips();
@@ -167,7 +177,9 @@
       h += '<div class="rl-end"><span class="rl-lab">Right end</span>' + stepper('', 'R', 'R', 'Right end') + seg('rmode', [['c', 'Included'], ['o', 'Excluded'], ['i', '\u221e']]) + '</div>';
       h += '<p class="rl-live">Your beam: <b data-out="iv"></b></p>';
     } else if (it.type === 'param' && it.tpl) {
-      h += '<p class="rl-tpl">' + it.tpl.replace(/\{(\w+)\}/g, function (m0, id) {
+      var tplSrc = it.tpl, eqAt = tplSrc.indexOf(' = ');
+      if (eqAt > 0 && tplSrc.slice(0, eqAt).indexOf('{') < 0 && tplSrc.indexOf('<br>') < 0) tplSrc = '<span class="rl-l">' + tplSrc.slice(0, eqAt) + ' =</span> <span class="rl-r">' + tplSrc.slice(eqAt + 3) + '</span>';
+      h += '<p class="rl-tpl">' + tplSrc.replace(/\{(\w+)\}/g, function (m0, id) {
         var q = it.params.filter(function (x) { return x.id === id; })[0];
         return '<input class="rl-pin rl-box" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="?" data-pin="' + id + '" aria-label="' + q.label + '">';
       }) + '</p>';
@@ -185,7 +197,9 @@
     h += '<div class="u3d-result rl-fb" aria-live="polite"></div>';
     if (it.type === 'locate') h += '<button type="button" class="u3d-chip rl-bonus" data-act="sqrt2">Bonus: where is \u221a2?</button>';
     taskEl.innerHTML = h;
+    fitTpl();
     taskEl.querySelectorAll('[data-pin]').forEach(function (inpP) {
+      inpP.addEventListener('input', function () { sizeBox(inpP); fitTpl(); });
       inpP.addEventListener('change', function () {
         var q = it.params.filter(function (x) { return x.id === inpP.getAttribute('data-pin'); })[0], v = parseInt(String(inpP.value).replace('\u2212', '-'), 10);
         if (!st.done) { st.ans[q.id] = isNaN(v) ? null : Math.max(q.min, Math.min(q.max, v)); st.flash = null; }
@@ -216,7 +230,7 @@
     if (it.type === 'param') {
       it.params.forEach(function (q) {
         if (q.opts) press('popt:' + q.id, String(a[q.id]));
-        else { var e = taskEl.querySelector('[data-pin="' + q.id + '"]'); if (e && document.activeElement !== e) e.value = a[q.id] == null ? '' : fmt(a[q.id]); }
+        else { var e = taskEl.querySelector('[data-pin="' + q.id + '"]'); if (e && document.activeElement !== e) { e.value = a[q.id] == null ? '' : fmt(a[q.id]); sizeBox(e); } }
       });
       var pe = taskEl.querySelector('[data-out="pexpr"]'); if (pe) pe.innerHTML = paramsReady(it, a) ? it.expr(a) + (it.value ? ' \u2248 ' + fmt(Math.round(it.value(a) * 1000) / 1000) : '') : '<span class="rl-wait">type your answer</span>';
     }

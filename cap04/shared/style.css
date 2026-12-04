@@ -200,3 +200,15 @@ html,body{margin:0;padding:0;background:transparent;font-family:DM Sans,Arial,sa
 #u3d-lab-section .rl-tlab{font-size:.74rem;font-weight:700;color:#0b2235;background:#f5dfa6e6;border-radius:6px;padding:1px 6px}
 #u3d-lab-section .rl-tlab.side{background:transparent;color:#e3f0f6;text-shadow:0 1px 3px #03111d;font-size:.82rem}
 #u3d-lab-section .rl-tlab.big{background:transparent;color:#f5dfa6;font-size:1.4rem;text-shadow:0 1px 3px #03111d}
+/* Chapter 4: the scene works as an illustration, so the task panel gets more room for the formulas */
+@container (min-width:600px){
+  #u3d-lab-section .u3d.rl-app .u3d-stage{grid-template-columns:minmax(0,0.8fr) minmax(330px,1.2fr)}
+}
+#u3d-lab-section .rl-tpl{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;line-height:2.1;margin:2px 0 8px;padding:6px 12px;background:var(--u-item);border:1px solid var(--u-line);border-radius:10px;text-align:center;font-size:1.4rem;color:var(--u-title)}
+#u3d-lab-section .rl-tpl sup{font-size:.62em;line-height:0;vertical-align:.55em}
+#u3d-lab-section .rl-pin.rl-box{font-family:"DM Sans",Arial,sans-serif;font-size:.78em;width:2.3em;padding:2px 3px;margin:0 .12em;vertical-align:.08em;border-radius:7px}
+#u3d-lab-section .rl-live{font-size:.86rem}
+#u3d-lab-section .rl-live b{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05rem;font-weight:600}
+#u3d-lab-section .rl-tpl.two .rl-l,#u3d-lab-section .rl-tpl.two .rl-r{display:block}
+#u3d-lab-section .rl-tpl.two{line-height:1.9}
+@container (max-width:780px){#u3d-lab-section .u3d.rl-app .u3d-legend{display:none}}
