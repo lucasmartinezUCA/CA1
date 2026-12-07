@@ -84,6 +84,7 @@
     var c = h0 - H, D = v * v + 20 * c, cs = D > 0 ? 0 : D === 0 ? 1 : 2, key = 'h' + (uid++);
     var eq = quad(-5, v, c, 't') + ' = 0';
     return task({
+      doneDelay: Math.round((v + Math.sqrt(v * v + 20 * h0)) / 10 / 1.25 * 1000) + 1500,
       skill: 'height', kind: cs === 0 ? 'two' : cs === 1 ? 'one' : 'none',
       prompt: 'h(t) = ' + quad(-5, v, h0, 't') + ' (m, s). Does the ball reach the laser at ' + H + ' m? Use Δ of <b style="white-space:nowrap">' + eq + '</b>.',
       tpl: 'Δ = b<sup>2</sup> ' + M + ' 4ac = {d}',
@@ -123,6 +124,7 @@
     /* h(t) = -5(t - r1)(t - r2), r1 > 0 > r2 */
     var v = 5 * (r1 + r2), h0 = -5 * r1 * r2, key = 'l' + (uid++);
     return task({
+      doneDelay: Math.round(r1 / 1.25 * 1000) + 1500,
       skill: 'land', kind: 'land',
       prompt: 'h(t) = ' + quad(-5, v, h0, 't') + ' (m, s). Solve <b>h(t) = 0</b> and pick the root that answers the question.',
       tpl: 'Roots: t = {u} or t = {w}<br>It lands after {t} seconds',

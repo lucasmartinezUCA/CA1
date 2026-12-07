@@ -346,7 +346,7 @@
       feedback('ok', 'Correct' + (endless ? '' : ' \u00b7 ' + Math.min(rightCount, GOAL) + ' of ' + GOAL), C.successNote(it), mine);
       finish(false);
       if (it.type === 'order' && view) view.playOrder(it);
-      if (goal) setTimeout(showDone, it.type === 'order' ? 2300 : 700);
+      if (goal) setTimeout(showDone, it.doneDelay || (it.type === 'order' ? 2300 : 700));
       return;
     }
     st.hint = it.type === 'order' ? 3 : Math.min(3, st.hint + 1);
